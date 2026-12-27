@@ -90,9 +90,9 @@ Thermal states seen: nominal, fair, serious
 | # | Milestone | Status | Notes |
 | --- | --- | --- | --- |
 | **1** | **Spike** (load model, stream reply, benchmark on real iPhone) | **Done** | Passed on iPhone 15 (`iPhone15,4`); analyzer clean; 3/3 unit & widget tests passing |
-| 2 | Model download & management | Next | First-launch onboarding (~2.48 GB explanation, free-space check, pause/resume, checksum, iCloud exclusion, device-RAM notice, memory-warning unload) |
-| 3 | Chat UI & saved conversations | Pending | Streamed markdown chat, copy/regenerate, temporary chat, SQLite (`drift`) history, rename/delete/search, system prompt, AI disclaimer |
-| 4 | App Shortcut & Quick Panel | Pending | "Ask assistant" App Intent/Shortcut, Back Tap & Action button guide, expandable 50%-height bottom panel |
+| 2 | Model download & management | **Done** | First-launch onboarding (~2.48 GB explanation, free-space check, pause/resume, checksum, iCloud exclusion, device-RAM notice, memory-warning unload) |
+| 3 | Chat UI & saved conversations | **Done** | Streamed markdown chat, copy/regenerate, temporary chat, SQLite (`drift`) history, rename/delete/search, system prompt, AI disclaimer |
+| 4 | App Shortcut & Quick Panel | Next | "Ask assistant" App Intent/Shortcut, Back Tap & Action button guide, expandable 50%-height bottom panel |
 | 5 | Attachments | Pending | Photos, image files, text files, text-based PDFs; size caps & image downscaling |
 | 6 | On-device Speech-to-Text | Pending | Verify on-device support for `en` / `it` / `pl`; disable mic where unsupported; never use a server |
 | 7 | Accessibility, localization, docs & release | Pending | VoiceOver/Dynamic Type, localizations, `README`, Apache 2.0 `LICENSE`, privacy policy |
