@@ -5,6 +5,7 @@ import UIKit
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var systemEventHandler: ZephyrSystemEventHandler?
+  private var quickPanelEventHandler: ZephyrQuickPanelEventHandler?
 
   override func application(
     _ application: UIApplication,
@@ -64,6 +65,14 @@ import UIKit
     let handler = ZephyrSystemEventHandler()
     self.systemEventHandler = handler
     eventChannel.setStreamHandler(handler)
+
+    let quickPanelChannel = FlutterEventChannel(
+      name: "com.zephyr.app/quick_panel",
+      binaryMessenger: messenger
+    )
+    let quickPanelHandler = ZephyrQuickPanelEventHandler()
+    self.quickPanelEventHandler = quickPanelHandler
+    quickPanelChannel.setStreamHandler(quickPanelHandler)
   }
 }
 
@@ -193,6 +202,41 @@ private final class ZephyrSystemEventHandler: NSObject, FlutterStreamHandler {
       center.removeObserver(observer)
     }
     observers.removeAll()
+    eventSink = nil
+    return nil
+  }
+}
+
+private final class ZephyrQuickPanelEventHandler: NSObject, FlutterStreamHandler {
+  private var eventSink: FlutterEventSink?
+  private var observer: NSObjectProtocol?
+
+  func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
+    eventSink = events
+
+    if UserDefaults.standard.bool(forKey: "zephyr_pending_quick_panel") {
+      UserDefaults.standard.set(false, forKey: "zephyr_pending_quick_panel")
+      DispatchQueue.main.async {
+        events("openQuickPanel")
+      }
+    }
+
+    observer = NotificationCenter.default.addObserver(
+      forName: Notification.Name("ZephyrOpenQuickPanel"),
+      object: nil,
+      queue: .main
+    ) { [weak self] _ in
+      UserDefaults.standard.set(false, forKey: "zephyr_pending_quick_panel")
+      self?.eventSink?("openQuickPanel")
+    }
+    return nil
+  }
+
+  func onCancel(withArguments arguments: Any?) -> FlutterError? {
+    if let observer = observer {
+      NotificationCenter.default.removeObserver(observer)
+    }
+    observer = nil
     eventSink = nil
     return nil
   }
